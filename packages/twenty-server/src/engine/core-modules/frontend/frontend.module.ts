@@ -59,6 +59,11 @@ export class FrontendModule implements OnModuleInit {
         return;
       }
 
+      // Only the bare root: links with a query string are meant for the app
+      if (request.url === '/') {
+        request.url = '/landing.html';
+      }
+
       serveStatic(request, response, next);
     });
     adapter.use(this.frontendService.serveDocument.bind(this.frontendService));
