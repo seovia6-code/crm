@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { billingState } from '@/client-config/states/billingState';
 import { getStripePromise } from '@/settings/billing/utils/getStripePromise';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
@@ -8,7 +9,7 @@ export const useStripePromise = (): Promise<Stripe | null> | null => {
   const billing = useAtomStateValue(billingState);
   const publishableKey = billing?.stripePublishableKey;
 
-  return isNonEmptyString(publishableKey)
+  return IS_STRIPE_PAYMENT_ENABLED && isNonEmptyString(publishableKey)
     ? getStripePromise(publishableKey)
     : null;
 };

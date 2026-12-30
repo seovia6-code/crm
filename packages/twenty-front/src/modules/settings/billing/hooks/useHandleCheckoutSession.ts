@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { getToastOptionsFromError } from '@/error-handler/utils/getToastOptionsFromError';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
@@ -32,7 +33,14 @@ export const useHandleCheckoutSession = ({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const isCheckoutSessionDisabled =
+    !IS_STRIPE_PAYMENT_ENABLED && requirePaymentMethod;
+
   const handleCheckoutSession = async () => {
+    if (isCheckoutSessionDisabled) {
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const { data } = await checkoutSession({
@@ -48,6 +56,13 @@ export const useHandleCheckoutSession = ({
           status: 'error',
           children: t`Checkout session error. Please retry or contact Twenty team`,
         });
+        return;
+      }
+      // The server can require a card even when we did not ask for one
+      if (
+        !IS_STRIPE_PAYMENT_ENABLED &&
+        new URL(data.checkoutSession.url).hostname.endsWith('.stripe.com')
+      ) {
         return;
       }
       redirect(data.checkoutSession.url);
@@ -68,5 +83,5 @@ export const useHandleCheckoutSession = ({
       setIsSubmitting(false);
     }
   };
-  return { isSubmitting, handleCheckoutSession };
+  return { isSubmitting, isCheckoutSessionDisabled, handleCheckoutSession };
 };

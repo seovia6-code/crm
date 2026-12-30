@@ -1,4 +1,3 @@
-import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { SettingsAccountsMessageChannelDetails } from '@/settings/accounts/components/SettingsAccountsMessageChannelDetails';
 import { useDeleteEmailGroupChannel } from '@/settings/accounts/hooks/useDeleteEmailGroupChannel';
 import { useMyMessageChannels } from '@/settings/accounts/hooks/useMyMessageChannels';
@@ -12,11 +11,9 @@ import { SettingsSkeletonLoader } from '@/settings/components/SettingsSkeletonLo
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { SettingsEmailingDomainDnsRecords } from '@/settings/emailing-domains/components/SettingsEmailingDomainDnsRecords';
 import { SettingsEmailingDomainVerifyButton } from '@/settings/emailing-domains/components/SettingsEmailingDomainVerifyButton';
-import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
 import { SettingsTextInput } from '@/ui/input/components/SettingsTextInput';
 import { ConfirmationDialog } from '@/ui/layout/dialog/components/ConfirmationDialog';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
-import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useQuery } from '@apollo/client/react';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
@@ -27,12 +24,7 @@ import { MessageChannelType, SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { useToast } from 'twenty-ui/components/feedback';
 import { Section } from 'twenty-ui/components/layout';
-import {
-  IconArrowUpRight,
-  IconCopy,
-  IconMail,
-  IconTrash,
-} from 'twenty-ui/icon';
+import { IconCopy, IconMail, IconTrash } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { GetEmailingDomainsDocument } from '~/generated-metadata/graphql';
@@ -41,7 +33,6 @@ import { useNavigateSettings } from '~/hooks/useNavigateSettings';
 import { NotFound } from '~/pages/not-found/NotFound';
 import channelSetupCoverDark from '~/pages/settings/communications/assets/channel-setup-cover-dark.png';
 import channelSetupCoverLight from '~/pages/settings/communications/assets/channel-setup-cover-light.png';
-import { openUrlInNewTab } from '~/utils/openUrlInNewTab';
 
 const DELETE_EMAIL_GROUP_MODAL_ID = 'delete-email-group-channel-modal';
 
@@ -63,7 +54,6 @@ const StyledSendingDomainColumn = styled.div`
 
 export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
   const { t } = useLingui();
-  const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
   const navigateSettings = useNavigateSettings();
   const { messageChannelId } = useParams<{ messageChannelId: string }>();
   const { channels, loading } = useMyMessageChannels();
@@ -188,20 +178,6 @@ export const SettingsWorkspaceCommunicationGroupChannelDetail = () => {
                 Icon={IconMail}
                 title={t`Set up forwarding and DNS`}
                 description={t`See which parts you need and how to set each one up.`}
-                action={
-                  <Button
-                    size="sm"
-                    endIcon={<IconArrowUpRight />}
-                    onClick={() =>
-                      openUrlInNewTab(
-                        getDocumentationUrl({
-                          locale: currentWorkspaceMember?.locale,
-                          path: '/user-guide/calendar-emails/capabilities/email-channels',
-                        }),
-                      )
-                    }
-                  >{t`Read documentation`}</Button>
-                }
               />
             }
           />

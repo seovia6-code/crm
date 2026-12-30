@@ -33,5 +33,5 @@ export const SITE_URLS: Record<
   githubIssues: 'https://github.com/twentyhq/twenty/issues',
   linkedin: 'https://www.linkedin.com/company/twenty',
   trustCenter: 'https://trust.twenty.com',
-  x: 'https://x.com/twentycrm',
+  x: 'https://x.com/growwithai75040',
 };

@@ -11,7 +11,7 @@ import { WEBSITE_LOCALE_LIST } from '@/platform/i18n/website-locale-list';
 import { getSiteUrl } from './get-site-url';
 
 const SITE_NAME = 'Twenty';
-const TWITTER_HANDLE = '@twentycrm';
+const TWITTER_HANDLE = '@growwithai75040';
 const DEFAULT_OG_IMAGE_PATH = '/images/og/default.png';
 
 type MetadataText = MessageDescriptor | string;

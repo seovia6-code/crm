@@ -5,12 +5,7 @@ import { SettingsLabContent } from '@/settings/lab/components/SettingsLabContent
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { styled } from '@linaria/react';
 import { Section } from 'twenty-ui/components/layout';
-import {
-  IconBrandX,
-  IconBriefcase,
-  IconTransform,
-  type IconComponent,
-} from 'twenty-ui/icon';
+import { IconBrandX, type IconComponent } from 'twenty-ui/icon';
 import { useIcons } from 'twenty-ui/icon/provider';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
@@ -37,7 +32,8 @@ const StyledFeaturesContent = styled.div`
 `;
 
 type SettingsCommunityLink = {
-  href: string;
+  href?: string;
+  disabled?: boolean;
   Icon: IconComponent;
   iconColor: string;
   cardTitle: string;
@@ -51,13 +47,13 @@ export const SettingsCommunity = () => {
 
   const socialLinks: SettingsCommunityLink[] = [
     {
-      href: 'https://discord.com/invite/cx5n4Jzs57',
+      disabled: true,
       Icon: IconBrandDiscord,
       iconColor: themeCssVariables.color.blue9,
       cardTitle: t`Join our Discord`,
     },
     {
-      href: 'https://x.com/twentycrm',
+      href: 'https://x.com/growwithai75040',
       Icon: IconBrandX,
       iconColor: themeCssVariables.font.color.primary,
       cardTitle: t`Follow us on X`,
@@ -91,38 +87,24 @@ export const SettingsCommunity = () => {
             description={t`Stay up to date with product news and community updates.`}
           />
           <StyledCardsGrid>
-            {socialLinks.map(({ href, Icon, iconColor, cardTitle }) => (
-              <SettingsCard
-                key={href}
-                href={href}
-                Icon={
-                  <Icon
-                    size={theme.icon.size.md}
-                    stroke={theme.icon.stroke.sm}
-                  />
-                }
-                iconColor={iconColor}
-                title={cardTitle}
-              />
-            ))}
+            {socialLinks.map(
+              ({ href, disabled, Icon, iconColor, cardTitle }) => (
+                <SettingsCard
+                  key={cardTitle}
+                  href={href}
+                  disabled={disabled}
+                  Icon={
+                    <Icon
+                      size={theme.icon.size.md}
+                      stroke={theme.icon.stroke.sm}
+                    />
+                  }
+                  iconColor={iconColor}
+                  title={cardTitle}
+                />
+              ),
+            )}
           </StyledCardsGrid>
-        </Section.Root>
-
-        <Section.Root>
-          <Section.Header
-            title={t`Partners`}
-            description={t`Hire a partner to help you implement and customize Twenty.`}
-          />
-          <SettingsCard
-            href="https://twenty.com/partners/list"
-            Icon={
-              <IconBriefcase
-                size={theme.icon.size.md}
-                stroke={theme.icon.stroke.sm}
-              />
-            }
-            title={t`Browse partners`}
-          />
         </Section.Root>
 
         <Section.Root>
@@ -132,16 +114,6 @@ export const SettingsCommunity = () => {
           />
           <StyledFeaturesContent>
             <SettingsLabContent />
-            <SettingsCard
-              href="https://twenty.com/releases"
-              Icon={
-                <IconTransform
-                  size={theme.icon.size.md}
-                  stroke={theme.icon.stroke.sm}
-                />
-              }
-              title={t`Read changelog`}
-            />
           </StyledFeaturesContent>
         </Section.Root>
       </SettingsPageContainer>

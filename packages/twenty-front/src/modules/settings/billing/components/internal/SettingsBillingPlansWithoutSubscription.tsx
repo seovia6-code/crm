@@ -31,6 +31,7 @@ export const SettingsBillingPlansWithoutSubscription = ({
   const [firstPlanKey, secondPlanKey] = comparedPlanKeys;
   const {
     handleCheckoutSession: handleFirstPlanCheckoutSession,
+    isCheckoutSessionDisabled,
     isSubmitting: isFirstPlanCheckoutSessionSubmitting,
   } = useHandleCheckoutSession({
     recurringInterval: billingInterval,
@@ -74,7 +75,7 @@ export const SettingsBillingPlansWithoutSubscription = ({
       planKey: firstPlanKey,
       action: createChoosePlanAction({
         handleCheckoutSession: handleFirstPlanCheckoutSession,
-        isDisabled: isAnyCheckoutSessionSubmitting,
+        isDisabled: isCheckoutSessionDisabled || isAnyCheckoutSessionSubmitting,
         isLoading: isFirstPlanCheckoutSessionSubmitting,
       }),
     },
@@ -82,7 +83,7 @@ export const SettingsBillingPlansWithoutSubscription = ({
       planKey: secondPlanKey,
       action: createChoosePlanAction({
         handleCheckoutSession: handleSecondPlanCheckoutSession,
-        isDisabled: isAnyCheckoutSessionSubmitting,
+        isDisabled: isCheckoutSessionDisabled || isAnyCheckoutSessionSubmitting,
         isLoading: isSecondPlanCheckoutSessionSubmitting,
       }),
     },

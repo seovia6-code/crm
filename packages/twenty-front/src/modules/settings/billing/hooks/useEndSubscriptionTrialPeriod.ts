@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { START_SUBSCRIPTION_AFTER_PAYMENT_METHOD_QUERY_PARAM } from '@/settings/billing/constants/StartSubscriptionAfterPaymentMethodQueryParam';
@@ -45,6 +46,17 @@ export const useEndSubscriptionTrialPeriod = () => {
     );
     const confirmReturnPath = `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`;
 
+    const showMissingPaymentMethodError = () =>
+      enqueueToast({
+        status: 'error',
+        children: t`No payment method found. Please update your billing details.`,
+      });
+
+    if (!IS_STRIPE_PAYMENT_ENABLED) {
+      showMissingPaymentMethodError();
+      return;
+    }
+
     try {
       const { data } = await getBillingPortalSession({
         variables: {
@@ -66,10 +78,7 @@ export const useEndSubscriptionTrialPeriod = () => {
       }
     }
 
-    enqueueToast({
-      status: 'error',
-      children: t`No payment method found. Please update your billing details.`,
-    });
+    showMissingPaymentMethodError();
   };
 
   const endTrialPeriod = async (options?: {

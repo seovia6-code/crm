@@ -14,29 +14,20 @@ import { useCurrentResourceCredit } from '@/settings/billing/hooks/useCurrentRes
 import { useGetResourceCreditUsage } from '@/settings/billing/hooks/useGetResourceCreditUsage';
 import { useSplitPhaseItemsInPrices } from '@/settings/billing/hooks/useSplitPhaseItemsInPrices';
 import { useHasPermissionFlag } from '@/settings/roles/hooks/useHasPermissionFlag';
-import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
 import { isSubscriptionPaymentOverdue } from '@/settings/billing/utils/isSubscriptionPaymentOverdue';
 import { useSubscriptionStatus } from '@/workspace/hooks/useSubscriptionStatus';
 import { styled } from '@linaria/react';
-import { DOCUMENTATION_PATHS } from 'twenty-shared/constants';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath, isDefined } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
-import {
-  IconChartBar,
-  IconCoins,
-  IconExternalLink,
-  IconInfoCircle,
-} from 'twenty-ui/icon';
+import { IconChartBar, IconCoins, IconInfoCircle } from 'twenty-ui/icon';
 import { ProgressBar } from 'twenty-ui/primitives/feedback';
-import { Button } from 'twenty-ui/primitives/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import {
   PermissionFlagType,
   SubscriptionStatus,
 } from '~/generated-metadata/graphql';
-import { openUrlInNewTab } from '~/utils/openUrlInNewTab';
 import { useLingui } from '@lingui/react/macro';
 
 const StyledSettingsBillingCardBody = styled.div`
@@ -241,9 +232,6 @@ export const SettingsBillingCreditsSection = ({
   const resourceCreditPrices = getResourceCreditPricesByInterval(
     currentBillingSubscription.interval,
   );
-  const creditsDocumentationUrl = getDocumentationUrl({
-    path: DOCUMENTATION_PATHS.USER_GUIDE_BILLING_CAPABILITIES_CREDITS,
-  });
 
   return (
     <Section.Root>
@@ -344,12 +332,6 @@ export const SettingsBillingCreditsSection = ({
           size="sm"
           variant="outline"
         >{t`View usage`}</NavigationButton>
-        <Button
-          startIcon={<IconExternalLink />}
-          size="sm"
-          onClick={() => openUrlInNewTab(creditsDocumentationUrl)}
-          variant="outline"
-        >{t`How credits work`}</Button>
       </StyledCreditUsageFooterActions>
     </Section.Root>
   );

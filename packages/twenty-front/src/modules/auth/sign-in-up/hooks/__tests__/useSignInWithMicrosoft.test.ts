@@ -21,7 +21,7 @@ describe('useSignInWithMicrosoft', () => {
 
   const mockBillingCheckoutSession = {
     interval: 'Month',
-    requirePaymentMethod: true,
+    requirePaymentMethod: false,
   };
 
   it('should call signInWithMicrosoft with the correct parameters', () => {

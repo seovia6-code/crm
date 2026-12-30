@@ -20,12 +20,13 @@ const InformationBannerNoBillingSubscriptionContent = ({
   planKey,
 }: InformationBannerNoBillingSubscriptionContentProps) => {
   const { t } = useLingui();
-  const { handleCheckoutSession, isSubmitting } = useHandleCheckoutSession({
-    recurringInterval: BILLING_CHECKOUT_SESSION_DEFAULT_VALUE.interval,
-    plan: planKey,
-    requirePaymentMethod: true,
-    successUrlPath: getSettingsPath(SettingsPath.Billing),
-  });
+  const { handleCheckoutSession, isCheckoutSessionDisabled, isSubmitting } =
+    useHandleCheckoutSession({
+      recurringInterval: BILLING_CHECKOUT_SESSION_DEFAULT_VALUE.interval,
+      plan: planKey,
+      requirePaymentMethod: true,
+      successUrlPath: getSettingsPath(SettingsPath.Billing),
+    });
 
   const hasPermissionToSubscribe = useHasPermissionFlag(
     PermissionFlagType.WORKSPACE,
@@ -43,7 +44,7 @@ const InformationBannerNoBillingSubscriptionContent = ({
       }
       buttonTitle={hasPermissionToSubscribe ? t`Subscribe` : undefined}
       buttonOnClick={() => handleCheckoutSession()}
-      isButtonDisabled={isSubmitting}
+      isButtonDisabled={isCheckoutSessionDisabled || isSubmitting}
     />
   );
 };

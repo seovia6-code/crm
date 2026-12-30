@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { ToastOnQueryErrorEffect } from '@/apollo/components/ToastOnQueryErrorEffect';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { InformationBanner } from '@/information-banner/components/InformationBanner';
@@ -23,7 +24,7 @@ export const InformationBannerBillingSubscriptionPaused = () => {
     variables: {
       returnUrlPath: getSettingsPath(SettingsPath.Billing),
     },
-    skip: !hasPermissionToUpdateBillingDetails,
+    skip: !IS_STRIPE_PAYMENT_ENABLED || !hasPermissionToUpdateBillingDetails,
   });
 
   const openBillingPortal = () => {

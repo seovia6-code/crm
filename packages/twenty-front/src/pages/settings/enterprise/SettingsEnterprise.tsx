@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -336,6 +337,10 @@ export const SettingsEnterprise = ({
     : getSettingsPath(SettingsPath.Enterprise);
 
   const openBillingPortal = useCallback(async () => {
+    if (!IS_STRIPE_PAYMENT_ENABLED) {
+      return;
+    }
+
     try {
       const { data } = await fetchPortalSession({
         variables: { returnUrlPath },
@@ -644,6 +649,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconKey />}
               onClick={openCheckoutModal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
               variant="outline"
             >{t`Get Organization Key`}</Button>
           </Section.Root>
@@ -663,6 +669,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconKey />}
               onClick={openCheckoutModal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
               variant="outline"
             >{t`Get Organization Key`}</Button>
           </Section.Root>
@@ -729,6 +736,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconCreditCard />}
               onClick={openBillingPortal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
               variant="outline"
             >{t`View billing details`}</Button>
           </Section.Root>
@@ -796,6 +804,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconCreditCard />}
               onClick={openBillingPortal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
               variant="outline"
             >{t`View billing details`}</Button>
           </Section.Root>
@@ -808,6 +817,7 @@ export const SettingsEnterprise = ({
               <Button
                 startIcon={<IconCircleX />}
                 onClick={openBillingPortal}
+                disabled={!IS_STRIPE_PAYMENT_ENABLED}
                 variant="outline"
                 color="danger"
               >{t`Cancel Plan`}</Button>
@@ -843,6 +853,7 @@ export const SettingsEnterprise = ({
                   <Button
                     size="sm"
                     onClick={openBillingPortal}
+                    disabled={!IS_STRIPE_PAYMENT_ENABLED}
                     variant="outline"
                   >{t`View invoices`}</Button>
                 }
@@ -857,6 +868,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconKey />}
               onClick={openCheckoutModal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
               variant="outline"
             >{t`Get Organization Key`}</Button>
           </Section.Root>
@@ -904,6 +916,7 @@ export const SettingsEnterprise = ({
                   <Button
                     size="sm"
                     onClick={openBillingPortal}
+                    disabled={!IS_STRIPE_PAYMENT_ENABLED}
                     variant="outline"
                   >{t`View invoices`}</Button>
                 }
@@ -927,6 +940,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconCreditCard />}
               onClick={openBillingPortal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
               variant="outline"
               color="accent"
             >{t`Go to billing portal`}</Button>
@@ -964,6 +978,7 @@ export const SettingsEnterprise = ({
             <Button
               startIcon={<IconKey />}
               onClick={openCheckoutModal}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
             >{t`Get Organization Key`}</Button>
           </Section.Root>
           {activateKeySection}
@@ -985,6 +1000,7 @@ export const SettingsEnterprise = ({
           <Button
             startIcon={<IconCreditCard />}
             onClick={openBillingPortal}
+            disabled={!IS_STRIPE_PAYMENT_ENABLED}
             variant="outline"
           >{t`Go to billing portal`}</Button>
         </Section.Root>

@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { useQuery } from '@apollo/client/react';
 import { styled } from '@linaria/react';
 import { type MessageDescriptor } from '@lingui/core';
@@ -110,16 +111,22 @@ const StripeLink = ({
 }: {
   path: 'customers' | 'subscriptions';
   id: string;
-}) => (
-  <StyledExternalLink
-    href={`${STRIPE_DASHBOARD_BASE_URL}/${path}/${id}`}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <StyledMono>{id}</StyledMono>
-    <IconExternalLink size={12} />
-  </StyledExternalLink>
-);
+}) => {
+  if (!IS_STRIPE_PAYMENT_ENABLED) {
+    return <StyledMono>{id}</StyledMono>;
+  }
+
+  return (
+    <StyledExternalLink
+      href={`${STRIPE_DASHBOARD_BASE_URL}/${path}/${id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <StyledMono>{id}</StyledMono>
+      <IconExternalLink size={12} />
+    </StyledExternalLink>
+  );
+};
 
 export const SettingsAdminWorkspaceBillingContent = ({
   workspaceId,

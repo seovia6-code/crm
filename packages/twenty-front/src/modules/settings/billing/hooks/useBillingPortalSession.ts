@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
@@ -30,7 +31,8 @@ export const useBillingPortalSession = (returnUrlPath: string) => {
     });
   };
 
-  const isBillingPortalSessionDisabled = !hasSubscriptions || loading;
+  const isBillingPortalSessionDisabled =
+    !IS_STRIPE_PAYMENT_ENABLED || !hasSubscriptions || loading;
 
   const openBillingPortal = async () => {
     if (isBillingPortalSessionDisabled) {

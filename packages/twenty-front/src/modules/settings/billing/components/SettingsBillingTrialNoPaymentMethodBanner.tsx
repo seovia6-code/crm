@@ -1,3 +1,4 @@
+import { IS_STRIPE_PAYMENT_ENABLED } from '@/settings/billing/constants/IsStripePaymentEnabled';
 import { ToastOnQueryErrorEffect } from '@/apollo/components/ToastOnQueryErrorEffect';
 import { type CurrentWorkspace } from '@/auth/states/currentWorkspaceState';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
@@ -36,7 +37,7 @@ export const SettingsBillingTrialNoPaymentMethodBanner = ({
       returnUrlPath: getSettingsPath(SettingsPath.Billing),
       forPaymentMethodUpdate: true,
     },
-    skip: !hasPermissionToManageBilling,
+    skip: !IS_STRIPE_PAYMENT_ENABLED || !hasPermissionToManageBilling,
   });
 
   const openPaymentMethodUpdate = () => {
@@ -74,6 +75,7 @@ export const SettingsBillingTrialNoPaymentMethodBanner = ({
           hasPermissionToManageBilling && (
             <InlineBanner.Action
               onClick={openPaymentMethodUpdate}
+              disabled={!IS_STRIPE_PAYMENT_ENABLED}
             >{t`Add card`}</InlineBanner.Action>
           )
         }

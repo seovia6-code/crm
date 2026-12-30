@@ -85,7 +85,7 @@ const runCongratulate = async () => {
     `You're **top ${stats.rank}%** of all our contributors 🎉\n` +
     `[See contributor page](${contributorUrl}) - ` +
     `[Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=${contributorUrl}) - ` +
-    `[Share on Twitter](https://www.twitter.com/share?url=${contributorUrl})\n\n` +
+    `[Share on Twitter](https://x.com/intent/post?url=${contributorUrl})\n\n` +
     `![Contributions](https://twenty.com/api/contributors/${userName}/og.png)`;
 
   await danger.github.api.rest.issues.createComment({
